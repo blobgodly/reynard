@@ -21,12 +21,12 @@ on:
       build_trollstore_tipa:
         description: Build TrollStore TIPA
         required: false
-        default: true
+        default: false
         type: boolean
       build_jailbroken_ipa:
         description: Build Jailbroken IPA
         required: false
-        default: true
+        default: false
         type: boolean
   workflow_call:
     inputs:
@@ -48,12 +48,12 @@ on:
       build_trollstore_tipa:
         description: Build TrollStore TIPA
         required: false
-        default: true
+        default: false
         type: boolean
       build_jailbroken_ipa:
         description: Build Jailbroken IPA
         required: false
-        default: true
+        default: false
         type: boolean
 
 permissions:
