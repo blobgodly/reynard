@@ -1,5 +1,5 @@
 use std::collections::HashMap;
-use std::fs::{File, OpenOptions};
+use std::fs::OpenOptions;
 use std::io::{Read, Write};
 use std::path::Path;
 use std::sync::atomic::{AtomicBool, AtomicI32, AtomicU64, Ordering};
@@ -17,6 +17,7 @@ pub const STATUS_CANCELLED: i32 = 5;
 pub type DownloadProgressCallback = extern "C" fn(callback_id: u64, downloaded_bytes: u64, total_bytes: u64, status: i32);
 
 struct DownloadTask {
+    #[allow(dead_code)]
     id: u64,
     url: String,
     output_path: String,

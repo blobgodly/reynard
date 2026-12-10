@@ -91,10 +91,12 @@ pub fn resolve_doh(domain: &str, record_type: &str, server_url: &str) -> Result<
         record_type.trim()
     };
 
-    let endpoint = match server_url.trim().to_lowercase().as_str() {
+    let trimmed_server = server_url.trim();
+    let lower_server = trimmed_server.to_lowercase();
+    let endpoint = match lower_server.as_str() {
         "" | "cloudflare" | "1.1.1.1" => DEFAULT_CLOUDFLARE_DOH,
         "google" | "8.8.8.8" => DEFAULT_GOOGLE_DOH,
-        custom => custom,
+        _ => trimmed_server,
     };
 
     let cache_key = format!("{}:{}:{}", trimmed_domain.to_lowercase(), rec_type.to_uppercase(), endpoint);
